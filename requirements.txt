@@ -1,0 +1,105 @@
+# IEC 60870-5 REST API Service - Python Dependencies
+# License: GNU GPL v3.0
+# Version: 1.0.0
+# Date: February 24, 2026
+
+# ============================================================================
+# Flask Web Framework
+# ============================================================================
+Flask==3.0.0
+Werkzeug==3.0.1
+
+# ============================================================================
+# CORS Support (Cross-Origin Resource Sharing)
+# ============================================================================
+Flask-CORS==4.0.0
+
+# ============================================================================
+# JSON Support (Standard Library - No Install Needed)
+# ============================================================================
+# json (built-in)
+
+# ============================================================================
+# Logging (Standard Library - No Install Needed)
+# ============================================================================
+# logging (built-in)
+
+# ============================================================================
+# Type Hints (Standard Library - No Install Needed)
+# ============================================================================
+# typing (built-in)
+
+# ============================================================================
+# Date/Time (Standard Library - No Install Needed)
+# ============================================================================
+# datetime (built-in)
+
+# ============================================================================
+# Path Manipulation (Standard Library - No Install Needed)
+# ============================================================================
+# pathlib (built-in)
+
+# ============================================================================
+# System/OS (Standard Library - No Install Needed)
+# ============================================================================
+# sys (built-in)
+# os (built-in)
+
+# ============================================================================
+# Ctypes (Standard Library - No Install Needed)
+# ============================================================================
+# ctypes (built-in) - Used by lib60870_wrapper.py
+
+# ============================================================================
+# Threading (Standard Library - No Install Needed)
+# ============================================================================
+# threading (built-in) - Used by agents
+
+# ============================================================================
+# GPL-Licensed Dependencies (lib60870)
+# ============================================================================
+# lib60870.dll - GPL 3.0 licensed C library (included in lib60870_dll/)
+# lib60870_wrapper.py - GPL 3.0 licensed ctypes bindings (local file)
+# iec_common.py - GPL 3.0 licensed ASDU parsing (local file)
+
+# ============================================================================
+# Installation Instructions
+# ============================================================================
+# 1. Activate virtual environment (if using):
+#    Windows: venv\Scripts\activate
+#    Linux/Mac: source venv/bin/activate
+#
+# 2. Install dependencies:
+#    pip install -r requirements.txt
+#
+# 3. Verify installation:
+#    python -c "from flask import Flask; from flask_cors import CORS; print('✅ Dependencies installed')"
+#
+# 4. Start service:
+#    python iec60870_service.py
+
+# ============================================================================
+# Version Compatibility
+# ============================================================================
+# Python: 3.8+ required (f-strings, type hints)
+# Flask: 3.0.0+ (modern Flask with blueprint support)
+# Werkzeug: 3.0.1+ (Flask dependency)
+# Flask-CORS: 4.0.0+ (latest CORS support)
+
+# ============================================================================
+# Security Notes
+# ============================================================================
+# ⚠️ WARNING: This service has NO authentication or TLS
+# ⚠️ BIND TO LOCALHOST ONLY (127.0.0.1) - Never expose to external network
+# ⚠️ Run behind firewall - no external access permitted
+# ⚠️ Main app (app.py) should enforce localhost-only HTTP requests
+
+# ============================================================================
+# Development Dependencies (Optional)
+# ============================================================================
+# Uncomment below for development/testing:
+# pytest==7.4.3
+# pytest-cov==4.1.0
+# requests==2.31.0  # For REST API testing
+# black==23.12.1    # Code formatting
+# mypy==1.7.1       # Type checking

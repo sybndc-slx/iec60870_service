@@ -1,0 +1,77 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+Copyright (C) 2026 UXPilot DevOps Team
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+================================================================================
+NOTICE: GPL Contamination Zone
+================================================================================
+
+This service (iec60870_service.py) is GPL-licensed due to dynamic linking
+with lib60870.dll, which is licensed under GNU GPL v3.0.
+
+Files covered by GPL 3.0 in this directory:
+- iec60870_service.py (Flask REST API)
+- lib60870_wrapper.py (ctypes bindings to lib60870.dll)
+- iec_common.py (ASDU parsing logic using lib60870 structures)
+- lib60870_dll/lib60870.dll (MZ-Automation GmbH, GPL 3.0)
+- lib60870_dll/headers/*.h (lib60870 C header files)
+
+Original lib60870 Library:
+- Project: https://github.com/mz-automation/lib60870
+- Author: MZ-Automation GmbH
+- License: GNU GPL v3.0
+- Purpose: IEC 60870-5-101/104 protocol implementation
+
+================================================================================
+Full GPL 3.0 License Text
+================================================================================
+
+For the complete GNU General Public License version 3.0 text, see:
+https://www.gnu.org/licenses/gpl-3.0.txt
+
+Or run: curl https://www.gnu.org/licenses/gpl-3.0.txt > GPL-3.0-FULL.txt
+
+================================================================================
+License Isolation Strategy
+================================================================================
+
+This GPL-licensed code is isolated from the proprietary main application
+(app.py) via HTTP REST API boundary:
+
+    Proprietary Code (app.py) ←HTTP→ GPL Code (iec60870_service.py) ←ctypes→ lib60870.dll (GPL)
+    
+The proprietary application NEVER directly imports GPL modules. All interaction
+happens through HTTP REST API endpoints, which creates a license boundary that
+prevents GPL contamination of the proprietary codebase.
+
+This architecture ensures:
+1. GPL code remains isolated in iec60870_service/ directory
+2. Proprietary code uses HTTP clients (requests library)
+3. No source-level imports of GPL modules in proprietary code
+4. Clear separation of GPL and proprietary components
+
+================================================================================
+Contact & Attribution
+================================================================================
+
+UXPilot DevOps Team
+Date: February 24, 2026
+Service Version: 1.0.0
+
+For questions about GPL compliance or licensing, contact:
+- Project Repository: [Your Git Repository URL]
+- License Compliance: [Your Contact Email]
